@@ -1,0 +1,49 @@
+@import '../../config';
+
+.Form {
+  position: fixed;
+  padding: 20px;
+  top: 150px;
+  left: 60px;
+  z-index: 1;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0px 1px 40px rgba(0,0,0,.2);
+  max-width: 550px;
+  h1 {
+    font-weight: 300;
+  }
+  &__phoneInput {
+    border: 0.5px solid #888;
+    border-top-left-radius: 10px;
+    font-size: 1rem;
+    border-bottom-left-radius: 10px;
+    padding: 16px;
+    width: 75%;
+  }
+  &__button {
+    background-color: $primaryColor;
+    border: 0;
+    padding: 20px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+  &__tab {
+    &--onlineAuthentication {
+      background-color: white;
+      border: 0;
+      border-bottom: 1px solid $primaryColor;
+    }
+    &--personalId {
+      border: 0;
+      background-color: white;
+      border-bottom: 1px solid gray;
+    }
+  }
+  &__input {
+    label {
+      display: block;
+      padding: 20px 0;
+    }
+  }
+}

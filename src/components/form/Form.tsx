@@ -1,0 +1,58 @@
+import React, {useState} from 'react';
+import './Form.scss';
+
+export default function Form() {
+  const [value, setValue] = useState<string>('');
+  const [openModal, setOpenModal] = useState<boolean>(false);
+
+  const checkFormat = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    e.preventDefault();
+
+    if (e.keyCode === 8) {
+      const newVal = value.slice(0, -1)
+      setValue(newVal)
+    }
+
+    if (value.length > 7) {
+        return;
+    }
+
+    if ((e.keyCode >= 48 && e.keyCode <= 57) || (e.keyCode >= 96 && e.keyCode <= 105)) {
+      const inputVal = String.fromCharCode(e.keyCode)
+      const newVal = value.length === 3 
+          ? value + '-' + inputVal : value + inputVal
+      setValue(newVal)
+    }
+  }
+
+  const closeModal = () => {
+    setOpenModal(!openModal);
+  }
+
+  return (
+    <div className="Form">
+      <div>
+        <h1>Skráðu þig inn á <strong> þínar síður</strong></h1>
+        <p>Mínar síður eru þitt eigið persónulega vefsvæði hjá Verði. Hér er
+hægt að nálgast allar upplýsingar um.</p>
+      </div>
+      <div className="Form__tab">
+        <button className="Form__tab--onlineAuthentication">Rafræn skilríki</button>
+        <button className="Form__tab--personalId">Kennitala</button>
+      </div>
+      <div className="Form__input">
+        <label htmlFor="phoneInput">Hvað er símanúmerið þitt?</label>
+        <input
+          className="Form__phoneInput"
+          onKeyDown={e => checkFormat(e)}
+          id="phoneInput"
+          x-autocompletetype="tel"
+          maxLength={7}
+          value={value}
+          type="tel"/>
+        <button className="Form__button" onClick={() => setOpenModal(true)}>Innskráning</button>
+      </div>
+      <strong><a href="some link">Ekki með rafræn skilríki?</a></strong>
+    </div>
+  )
+}
