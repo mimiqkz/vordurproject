@@ -1,5 +1,7 @@
 import React, {useState} from 'react';
 import './Form.scss';
+import Modal from '../modal/Modal';
+
 
 export default function Form() {
   const [value, setValue] = useState<string>('');
@@ -31,11 +33,9 @@ export default function Form() {
 
   return (
     <div className="Form">
-      <div>
-        <h1>Skráðu þig inn á <strong> þínar síður</strong></h1>
-        <p>Mínar síður eru þitt eigið persónulega vefsvæði hjá Verði. Hér er
+      <h1>Skráðu þig inn á <strong> þínar síður</strong></h1>
+      <p>Mínar síður eru þitt eigið persónulega vefsvæði hjá Verði. Hér er
 hægt að nálgast allar upplýsingar um.</p>
-      </div>
       <div className="Form__tab">
         <button className="Form__tab--onlineAuthentication">Rafræn skilríki</button>
         <button className="Form__tab--personalId">Kennitala</button>
@@ -52,6 +52,7 @@ hægt að nálgast allar upplýsingar um.</p>
           type="tel"/>
         <button className="Form__button" onClick={() => setOpenModal(true)}>Innskráning</button>
       </div>
+      {openModal && <Modal phoneNumber={value} closeModal={closeModal} />}
       <strong><a href="some link">Ekki með rafræn skilríki?</a></strong>
     </div>
   )
