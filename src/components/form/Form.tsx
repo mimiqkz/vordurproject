@@ -34,7 +34,7 @@ export default function Form() {
   return (
     <div className="Form">
       <h1 className="Form__title">Skráðu þig inn á <strong> þínar síður</strong></h1>
-      <p>Mínar síður eru þitt eigið persónulega vefsvæði hjá Verði. Hér er
+      <p className="Form__text">Mínar síður eru þitt eigið persónulega vefsvæði hjá Verði. Hér er
 hægt að nálgast allar upplýsingar um.</p>
       <div className="Form__tab">
         <button className="Form__tab--onlineAuthentication"><strong>Rafræn skilríki</strong></button>
@@ -53,7 +53,9 @@ hægt að nálgast allar upplýsingar um.</p>
         <button className="Form__button" onClick={() => setOpenModal(true)}>Innskráning</button>
       </div>
       {openModal && <Modal phoneNumber={value} closeModal={closeModal} />}
-      <strong><a href="some link">Ekki með rafræn skilríki?</a></strong>
+      <div className="Form__externalLink">
+        <strong><a href="some link">Ekki með rafræn skilríki?</a></strong>
+      </div>
     </div>
   )
 }
