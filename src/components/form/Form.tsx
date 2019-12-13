@@ -33,15 +33,15 @@ export default function Form() {
 
   return (
     <div className="Form">
-      <h1>Skráðu þig inn á <strong> þínar síður</strong></h1>
+      <h1 className="Form__title">Skráðu þig inn á <strong> þínar síður</strong></h1>
       <p>Mínar síður eru þitt eigið persónulega vefsvæði hjá Verði. Hér er
 hægt að nálgast allar upplýsingar um.</p>
       <div className="Form__tab">
-        <button className="Form__tab--onlineAuthentication">Rafræn skilríki</button>
+        <button className="Form__tab--onlineAuthentication"><strong>Rafræn skilríki</strong></button>
         <button className="Form__tab--personalId">Kennitala</button>
       </div>
       <div className="Form__input">
-        <label htmlFor="phoneInput">Hvað er símanúmerið þitt?</label>
+        <label htmlFor="phoneInput"><strong>Hvað er símanúmerið þitt?</strong></label>
         <input
           className="Form__phoneInput"
           onKeyDown={e => checkFormat(e)}
