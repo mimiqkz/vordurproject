@@ -1,0 +1,64 @@
+@import '../../config';
+
+.Navbar {
+  background-color: $secondaryColor;
+  color: white;
+  display: flex;
+  padding: 15px $containerPadding;
+  justify-content: space-between;
+  a {
+    text-decoration: none;
+  }
+  &__list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    li {
+      padding-right: 40px;
+    }
+    a {
+      color: white;
+    }
+  }
+  &__logo {
+    background-image: url('/images/logo.png');
+    width: 150px;
+    height: 50px;
+    background-repeat: no-repeat;
+    background-size: 150px;
+  }
+  &__user {
+    background-image: url('/images/user.svg');
+    width: 25px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 25px;
+  }
+  &__search {
+    background-image: url('/images/search.svg');
+    width: 25px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 25px;
+  }
+  &__right {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 250px;
+  }
+  &__report {
+    background-color: $primaryColor;
+    height: 50px;
+    width: 133px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    a {
+      color: $secondaryColor;
+    }
+  }
+}
